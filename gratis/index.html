@@ -37,17 +37,37 @@ document.getElementById("year").textContent=new Date().getFullYear();
 function label(s){return s.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());}
 function ext(s){return (s.split(".").pop()||"FILE").toUpperCase();}
 async function get(path){const r=await fetch(API+"/"+path+"?ref="+BRANCH,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub API "+r.status);return r.json();}
-function makeCard(f,category){
- const e=ext(f.name),isImage=/^(PNG|JPG|JPEG|WEBP|GIF|SVG|AVIF)$/.test(e);
+function makeCard(item){
+ const f=item.file,e=ext(f.name),isImage=/^(PNG|JPG|JPEG|WEBP|GIF|SVG|AVIF)$/.test(e);
  const card=document.createElement("article");card.className="card";
  const preview=document.createElement("div");preview.className="preview";
- if(isImage){const img=document.createElement("img");img.loading="lazy";img.src=f.download_url;img.alt="Preview "+label(f.name);preview.append(img);}
+ const imageFile=item.preview||f;
+ if(isImage||item.preview){const img=document.createElement("img");img.loading="lazy";img.src=imageFile.download_url;img.alt="Preview "+label(f.name);preview.append(img);}
  else{const icon=document.createElement("div");icon.className="file-icon";icon.textContent="✦";icon.setAttribute("aria-hidden","true");preview.append(icon);}
  const info=document.createElement("div");info.className="info";
  const h=document.createElement("h3");h.textContent=label(f.name);info.append(h);
- const meta=document.createElement("div");meta.className="meta";meta.textContent=(category?category+" · ":"")+"Format "+e+" · "+(f.size?Math.max(1,Math.round(f.size/1024))+" KB":"ukuran tidak tersedia");info.append(meta);
+ const meta=document.createElement("div");meta.className="meta";meta.textContent=(item.category?item.category+" · ":"")+"Format "+e+" · "+(f.size?Math.max(1,Math.round(f.size/1024))+" KB":"ukuran tidak tersedia");info.append(meta);
  const a=document.createElement("a");a.className="download";a.href=f.download_url;a.download=f.name;a.target="_blank";a.rel="noopener noreferrer";a.textContent="↓ DOWNLOAD GRATIS";info.append(a);
  card.append(preview,info);return card;
+}
+function collapseVariants(items){
+ const groups=new Map();
+ for(const item of items){
+  const name=item.file.name;
+  const isPreview=/\.preview\.webp$/i.test(name);
+  const stem=name.replace(/\.preview\.webp$/i,"").replace(/\.[^.]+$/,"").toLowerCase();
+  const key=item.category.toLowerCase()+"|"+stem;
+  if(!groups.has(key))groups.set(key,{category:item.category,files:[]});
+  groups.get(key).files.push({...item.file,isPreview});
+ }
+ const priority=["CDR","SVG","PDF","DXF","EPS","AI","PNG","JPG","JPEG","WEBP","GIF","AVIF"];
+ return [...groups.values()].map(group=>{
+  const preview=group.files.find(x=>x.isPreview);
+  const originals=group.files.filter(x=>!x.isPreview);
+  originals.sort((a,b)=>priority.indexOf(ext(a.name))-priority.indexOf(ext(b.name)));
+  const chosen=originals[0]||group.files[0];
+  return {file:chosen,preview,category:group.category};
+ });
 }
 async function load(){
  try{
@@ -56,11 +76,12 @@ async function load(){
   const folders=entries.filter(x=>x.type==="dir").sort((a,b)=>a.name.localeCompare(b.name,"id"));
   const nested=await Promise.allSettled(folders.map(async folder=>(await get(ROOT+"/"+encodeURIComponent(folder.name))).filter(x=>x.type==="file"&&!x.name.toLowerCase().startsWith("readme")&&!x.name.startsWith(".")).map(file=>({file,category:label(folder.name)}))));
   nested.forEach(result=>{if(result.status==="fulfilled")files.push(...result.value);});
-  count.textContent=files.length+" file"+(files.length===1?"":"s")+(folders.length?" · "+folders.length+" kategori":"");
+  const uniqueFiles=collapseVariants(files);
+  count.textContent=uniqueFiles.length+" desain"+(folders.length?" · "+folders.length+" kategori":"");
   grid.replaceChildren();
-  if(!files.length){const empty=document.createElement("div");empty.className="empty";empty.innerHTML="<strong>Belum ada file vector gratis.</strong><br>Unggah file ke folder gratis atau ke salah satu folder kategori di dalamnya. File akan tampil otomatis di sini.";grid.append(empty);return;}
-  files.sort((a,b)=>(a.category+" "+a.file.name).localeCompare(b.category+" "+b.file.name,"id"));
-  files.forEach(x=>grid.append(makeCard(x.file,x.category)));
+  if(!uniqueFiles.length){const empty=document.createElement("div");empty.className="empty";empty.innerHTML="<strong>Belum ada file vector gratis.</strong><br>Unggah file ke folder gratis atau ke salah satu folder kategori di dalamnya. File akan tampil otomatis di sini.";grid.append(empty);return;}
+  uniqueFiles.sort((a,b)=>(a.category+" "+a.file.name).localeCompare(b.category+" "+b.file.name,"id"));
+  uniqueFiles.forEach(x=>grid.append(makeCard(x)));
   const failed=nested.filter(x=>x.status==="rejected").length;if(failed)count.textContent+=" · "+failed+" folder belum dapat dibaca";
  }catch(err){count.textContent="Belum dapat dimuat";grid.innerHTML='<div class="empty">Koleksi belum dapat dimuat saat ini. Silakan coba beberapa saat lagi.</div>';console.error(err);}
 }
