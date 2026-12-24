@@ -47,7 +47,7 @@ function makeCard(item){
  const info=document.createElement("div");info.className="info";
  const h=document.createElement("h3");h.textContent=label(f.name);info.append(h);
  const meta=document.createElement("div");meta.className="meta";meta.textContent=(item.category?item.category+" · ":"")+"Format "+e+" · "+(f.size?Math.max(1,Math.round(f.size/1024))+" KB":"ukuran tidak tersedia");info.append(meta);
- if(f.path!=="gratis/index.html"){const a=document.createElement("a");a.className="download";a.href=f.download_url;a.download=f.name;a.target="_blank";a.rel="noopener noreferrer";a.textContent="↓ DOWNLOAD GRATIS";info.append(a);}
+ if(f.name.toLowerCase()!=="index.html"){const a=document.createElement("a");a.className="download";a.href=f.download_url;a.download=f.name;a.target="_blank";a.rel="noopener noreferrer";a.textContent="↓ DOWNLOAD GRATIS";info.append(a);}
  card.append(preview,info);return card;
 }
 function collapseVariants(items){
