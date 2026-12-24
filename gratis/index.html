@@ -73,7 +73,7 @@ function collapseVariants(items){
 async function load(){
  try{
   const entries=await get(ROOT);
-  const files=entries.filter(x=>x.type==="file"&&x.name.toLowerCase()!=="index.html"&&!x.name.toLowerCase().startsWith("readme")&&!x.name.startsWith(".")).map(x=>({file:x,category:""}));
+  const files=entries.filter(x=>x.type==="file"&&!x.name.toLowerCase().startsWith("readme")&&!x.name.startsWith(".")).map(x=>({file:x,category:""}));
   const folders=entries.filter(x=>x.type==="dir").sort((a,b)=>a.name.localeCompare(b.name,"id"));
   const nested=await Promise.allSettled(folders.map(async folder=>(await get(ROOT+"/"+encodeURIComponent(folder.name))).filter(x=>x.type==="file"&&!x.name.toLowerCase().startsWith("readme")&&!x.name.startsWith(".")).map(file=>({file,category:label(folder.name)}))));
   nested.forEach(result=>{if(result.status==="fulfilled")files.push(...result.value);});
