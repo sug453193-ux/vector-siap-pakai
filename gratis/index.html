@@ -41,8 +41,9 @@ function makeCard(item){
  const f=item.file,e=ext(f.name),isImage=/^(PNG|JPG|JPEG|WEBP|GIF|SVG|AVIF)$/.test(e);
  const card=document.createElement("article");card.className="card";
  const preview=document.createElement("div");preview.className="preview";
+ const isIndex=f.name.toLowerCase()==="index.html";
  const imageFile=item.preview||f;
- if(isImage||item.preview){const img=document.createElement("img");img.loading="lazy";img.src=imageFile.download_url;img.alt="Preview "+label(f.name);preview.append(img);}
+ if(isIndex||isImage||item.preview){const img=document.createElement("img");img.loading="lazy";img.src=isIndex?"../assets/images/DP%20AKF.jpeg":imageFile.download_url;img.alt=isIndex?"Foto ilustrasi Index Vector Siap Pakai": "Preview "+label(f.name);preview.append(img);}
  else{const icon=document.createElement("div");icon.className="file-icon";icon.textContent="✦";icon.setAttribute("aria-hidden","true");preview.append(icon);}
  const info=document.createElement("div");info.className="info";
  const h=document.createElement("h3");h.textContent=label(f.name);info.append(h);
