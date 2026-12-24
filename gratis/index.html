@@ -36,7 +36,6 @@ const grid=document.getElementById("grid"),count=document.getElementById("count"
 document.getElementById("year").textContent=new Date().getFullYear();
 function label(s){return s.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());}
 function ext(s){return (s.split(".").pop()||"FILE").toUpperCase();}
-async function get(path){const r=await fetch(API+"/"+path+"?ref="+BRANCH,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub API "+r.status);return r.json();}
 function makeCard(item){
  const f=item.file,e=ext(f.name),isImage=/^(PNG|JPG|JPEG|WEBP|GIF|SVG|AVIF)$/.test(e);
  const card=document.createElement("article");card.className="card";
@@ -72,18 +71,23 @@ function collapseVariants(items){
 }
 async function load(){
  try{
-  const entries=await get(ROOT);
-  const files=entries.filter(x=>x.type==="file"&&!x.name.toLowerCase().startsWith("readme")&&!x.name.startsWith(".")).map(x=>({file:x,category:""}));
-  const folders=entries.filter(x=>x.type==="dir").sort((a,b)=>a.name.localeCompare(b.name,"id"));
-  const nested=await Promise.allSettled(folders.map(async folder=>(await get(ROOT+"/"+encodeURIComponent(folder.name))).filter(x=>x.type==="file"&&!x.name.toLowerCase().startsWith("readme")&&!x.name.startsWith(".")).map(file=>({file,category:label(folder.name)}))));
-  nested.forEach(result=>{if(result.status==="fulfilled")files.push(...result.value);});
+  const response=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/git/trees/"+BRANCH+"?recursive=1",{headers:{Accept:"application/vnd.github+json"}});
+  if(!response.ok)throw Error("GitHub API "+response.status);
+  const data=await response.json();
+  if(data.truncated)throw Error("Daftar file GitHub terlalu besar untuk dibaca sekaligus.");
+  const files=data.tree.filter(x=>x.type==="blob"&&x.path.startsWith(ROOT+"/")&&x.path.split("/").length<=3&&!x.path.split("/").pop().toLowerCase().startsWith("readme")&&!x.path.split("/").pop().startsWith(".")).map(x=>{
+   const parts=x.path.split("/");
+   const name=parts[parts.length-1];
+   const download_url="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+x.path.split("/").map(encodeURIComponent).join("/");
+   return {file:{name,path:x.path,size:x.size||0,download_url},category:parts.length===3?label(parts[1]):""};
+  });
   const uniqueFiles=collapseVariants(files);
-  count.textContent=uniqueFiles.length+" desain"+(folders.length?" · "+folders.length+" kategori":"");
+  const categories=[...new Set(files.map(x=>x.category).filter(Boolean))];
+  count.textContent=uniqueFiles.length+" desain"+(categories.length?" · "+categories.length+" kategori":"");
   grid.replaceChildren();
   if(!uniqueFiles.length){const empty=document.createElement("div");empty.className="empty";empty.innerHTML="<strong>Belum ada file vector gratis.</strong><br>Unggah file ke folder gratis atau ke salah satu folder kategori di dalamnya. File akan tampil otomatis di sini.";grid.append(empty);return;}
   uniqueFiles.sort((a,b)=>(a.category+" "+a.file.name).localeCompare(b.category+" "+b.file.name,"id"));
   uniqueFiles.forEach(x=>grid.append(makeCard(x)));
-  const failed=nested.filter(x=>x.status==="rejected").length;if(failed)count.textContent+=" · "+failed+" folder belum dapat dibaca";
  }catch(err){count.textContent="Belum dapat dimuat";grid.innerHTML='<div class="empty">Koleksi belum dapat dimuat saat ini. Silakan coba beberapa saat lagi.</div>';console.error(err);}
 }
 load();
