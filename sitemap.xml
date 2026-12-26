@@ -323,5 +323,24 @@
     <priority>0.8</priority>
   </url>
   <url><loc>https://sug453193-ux.github.io/vector-siap-pakai/kaligrafi-arab-vector/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://sug453193-ux.github.io/vector-siap-pakai/ornamen-islami-swirl-daun-vector/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/ornamen-islami-swirl-daun-vector/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/Ornamen_Islami_dan_Swirl_Daun/Ornamen_Islami_dan_Swirl_Daun%20OM%20-%200047.preview.webp</image:loc>
+      <image:title>Ornamen Islami dan Swirl Daun OM-0047 | VSP</image:title>
+      <image:caption>Preview desain vector ornamen Islami dan swirl daun OM-0047 dari Vector Siap Pakai.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/Ornamen_Islami_dan_Swirl_Daun/Ornamen_Islami_dan_Swirl_Daun%20OM%20-%200048.preview.webp</image:loc>
+      <image:title>Ornamen Islami dan Swirl Daun OM-0048 | VSP</image:title>
+      <image:caption>Preview desain vector ornamen Islami dan swirl daun OM-0048 dari Vector Siap Pakai.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/Ornamen_Islami_dan_Swirl_Daun/Ornamen_Islami_dan_Swirl_Daun%20OM%20-%200049.preview.webp</image:loc>
+      <image:title>Ornamen Islami dan Swirl Daun OM-0049 | VSP</image:title>
+      <image:caption>Preview desain vector ornamen Islami dan swirl daun OM-0049 dari Vector Siap Pakai.</image:caption>
+    </image:image>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>
