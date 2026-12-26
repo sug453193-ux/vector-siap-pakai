@@ -1803,4 +1803,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/artikel/panduan-vector-sandblast-kaca.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
