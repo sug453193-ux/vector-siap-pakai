@@ -42,7 +42,7 @@ function makeCard(item){
  const preview=document.createElement("div");preview.className="preview";
  const isIndex=f.name.toLowerCase()==="index.html";
  const imageFile=item.preview||f;
- if(isIndex||isImage||item.preview){const img=document.createElement("img");img.loading="lazy";img.src=isIndex?"../assets/images/DP%20AKF.jpeg":imageFile.download_url;const imageLabel=label(f.name).replace(/\\s+(Preview|Webp)$/i,"");const imageCategory=item.category||f.category||"Koleksi gratis";img.alt=isIndex?"Foto ilustrasi halaman Vector Siap Pakai":`Preview ${imageCategory}: ${imageLabel} dari koleksi gambar gratis Vector Siap Pakai`;img.title=isIndex?"Vector Siap Pakai — halaman koleksi gratis":`${imageLabel} | ${imageCategory} Gratis — VSP`;preview.append(img);}
+ if(isIndex||isImage||item.preview){const img=document.createElement("img");img.loading="lazy";img.src=isIndex?"../assets/images/DP%20AKF.jpeg":imageFile.download_url;const imageLabel=label(f.name);const imageCategory=item.category||f.category||"Koleksi gratis";img.alt=isIndex?"Foto ilustrasi halaman Vector Siap Pakai":`Preview ${imageCategory}: ${imageLabel} dari koleksi gambar gratis Vector Siap Pakai`;img.title=isIndex?"Vector Siap Pakai — halaman koleksi gratis":`${imageLabel} | ${imageCategory} Gratis — VSP`;preview.append(img);}
  else{const icon=document.createElement("div");icon.className="file-icon";icon.textContent="✦";icon.setAttribute("aria-hidden","true");preview.append(icon);}
  const info=document.createElement("div");info.className="info";
  const h=document.createElement("h3");h.textContent=label(f.name);info.append(h);
