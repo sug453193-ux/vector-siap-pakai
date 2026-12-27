@@ -7,6 +7,9 @@ on:
       - "assets/**/*.png"
       - "assets/**/*.jpg"
       - "assets/**/*.jpeg"
+      - "gratis/**/*.png"
+      - "gratis/**/*.jpg"
+      - "gratis/**/*.jpeg"
       - ".github/workflows/optimize-previews.yml"
       - "scripts/generate-previews.py"
   workflow_dispatch:
@@ -39,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 'assets/**/*.webp' 'assets/*.webp' assets/catalog.json
+          git add 'assets/**/*.webp' 'assets/*.webp' assets/catalog.json 'gratis/**/*.webp' gratis/files.json
           if git diff --cached --quiet; then
             echo "All WebP previews and catalog manifest are up to date."
             exit 0
