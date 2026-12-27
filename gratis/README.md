@@ -1,9 +1,12 @@
 # Folder Vector Gratis
 
-Simpan file vector gratis yang siap dibagikan di folder ini.
+Folder ini menjadi sumber koleksi unduhan gratis pada halaman **Vector Gratis dan Vektor Gratis** VSP.
 
-Format yang dapat ditambahkan: SVG, CDR, EPS, PDF, AI, PNG, atau ZIP.
+- File di folder utama maupun subfolder kategori akan ditampilkan otomatis melalui `files.json`.
+- Format yang dapat dibagikan antara lain CDR, SVG, EPS, PDF, AI, PNG, JPG, WEBP, dan ZIP.
+- Gunakan nama file yang jelas, misalnya `ornamen-islami-gratis.svg` atau `mihrab-vector-gratis.zip`.
+- Untuk gambar, file asli tetap disediakan sebagai unduhan. Varian `.webp` dan `.preview.webp` dipakai sebagai tampilan katalog jika tersedia.
+- Jangan memasukkan `index.html`, file sistem, atau file yang tidak dimaksudkan sebagai unduhan.
+- Pastikan hak penggunaan file memang mengizinkan pembagian gratis. Cantumkan ketentuan penggunaan bila ada.
 
-Gunakan nama file yang jelas, misalnya `ornamen-islami-gratis.svg` atau `mihrab-vector-gratis.zip`.
-
-Catatan: file yang diunggah ke folder ini belum otomatis tampil sebagai produk di halaman website. Setelah file diunggah, tautan unduhan dan tampilan katalog dapat ditambahkan pada halaman Koleksi Vector Gratis.
+Halaman katalog: https://sug453193-ux.github.io/vector-siap-pakai/gratis/
