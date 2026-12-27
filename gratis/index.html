@@ -85,7 +85,7 @@ async function load(){
   const response=await fetch("./files.json",{cache:"no-store"});
   if(!response.ok)throw Error("Manifest koleksi "+response.status);
   const manifest=await response.json();
-  const files=manifest.files.map(x=>({file:x,category:x.category||""}));
+  const files=manifest.files.filter(x=>x.path!==ROOT+"/index.html"&&x.name.toLowerCase()!=="index.html").map(x=>({file:x,category:x.category||""}));
   const uniqueFiles=collapseVariants(files);
   const categories=[...new Set(files.map(x=>x.category).filter(Boolean))];
   count.textContent=uniqueFiles.length+" desain"+(categories.length?" · "+categories.length+" kategori":"");
