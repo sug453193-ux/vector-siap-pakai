@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://sug453193-ux.github.io/vector-siap-pakai/"
 SITEMAP = ROOT / "sitemap.xml"
 CATALOG = ROOT / "assets" / "catalog.json"
+FREE_MANIFEST = ROOT / "gratis" / "files.json"
 
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 IMAGE_NS = "http://www.google.com/schemas/sitemap-image/1.1"
@@ -62,6 +63,7 @@ def main():
 
     added_category = 0
     added_product = 0
+    added_free = 0
     missing_files = []
 
     # Category pages receive the exact lightweight WebP previews shown in
@@ -109,13 +111,33 @@ def main():
         if add_image(url_node, absolute(image_path), title):
             added_product += 1
 
+    # Add one optimized preview for each free-download image to the free collection page.
+    free_manifest = json.loads(FREE_MANIFEST.read_text(encoding="utf-8"))
+    free_url = absolute("gratis/")
+    free_node = pages.get(free_url)
+    if free_node is None:
+        free_node = ET.SubElement(urlset, tag("url"))
+        ET.SubElement(free_node, tag("loc")).text = free_url
+        pages[free_url] = free_node
+
+    for item in free_manifest.get("files", []):
+        path = item.get("path", "")
+        if not path.lower().endswith(".preview.webp"):
+            continue
+        if not (ROOT / path).is_file():
+            missing_files.append(path)
+            continue
+        title = f"{Path(path).name.replace('.preview.webp', '').replace('-', ' ')} — {item.get('category', 'Vector gratis')} | VSP"
+        if add_image(free_node, absolute(path), title):
+            added_free += 1
+
     if missing_files:
         raise SystemExit("Image sitemap stopped; catalog references missing files:\n" + "\n".join(sorted(set(missing_files))))
 
     ET.indent(tree, space="  ")
     tree.write(SITEMAP, encoding="UTF-8", xml_declaration=True)
     total_images = sum(len(node.findall(f"{image_tag('image')}")) for node in urlset.findall(tag("url")))
-    print(f"Image sitemap updated: +{added_category} category previews, +{added_product} product images; {total_images} total image entries across {len(pages)} pages.")
+    print(f"Image sitemap updated: +{added_category} category previews, +{added_product} product images, +{added_free} free previews; {total_images} total image entries across {len(pages)} pages.")
 
 if __name__ == "__main__":
     main()
