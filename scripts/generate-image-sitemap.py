@@ -37,8 +37,10 @@ def absolute(path):
 
 def add_image(url_node, image_url, title):
     existing = {
-        node.text for node in url_node.findall(f"{image_tag('image')} / {image_tag('loc')}")
-        if node.text
+        loc.text
+        for image in url_node.findall(image_tag("image"))
+        for loc in image.findall(image_tag("loc"))
+        if loc.text
     }
     if image_url in existing:
         return False
