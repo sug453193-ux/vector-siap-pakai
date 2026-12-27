@@ -83,3 +83,49 @@ catalog = {"version": 1, "categories": categories, "products": products}
 target = ROOT / "catalog.json"
 target.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 print(f"Generated {target}: {len(categories)} categories, {len(products)} products")
+
+# Generate lightweight previews for the free-download collection too.
+# Original source files remain unchanged and are still used for downloads.
+FREE_ROOT = Path("gratis")
+FREE_CATEGORY_NAMES = {
+    "logo-kementerian": "Logo Kementerian",
+    "logo-maskapai": "Logo Maskapai",
+    "logo-pendidikan": "Logo Pendidikan",
+    "logo-provinsi": "Logo Provinsi",
+    "kaligrafi-arab-cdr": "Kaligrafi Arab",
+    "ornamen-islami-cdr": "Ornamen Islami",
+    "swirl-daun-cdr": "Swirl Daun",
+    "logo-dikasihgalih-cdr": "Logo Gratis",
+}
+
+if FREE_ROOT.exists():
+    for source in FREE_ROOT.rglob("*"):
+        if source.is_file() and source.suffix.lower() in SUPPORTED and not source.name.startswith("."):
+            make_previews(source)
+
+    free_files = []
+    for source in FREE_ROOT.rglob("*"):
+        if not source.is_file() or source.name.startswith("."):
+            continue
+        if source.name.lower() in {"readme.md", "index.html", "files.json"}:
+            continue
+        relative = source.as_posix()
+        category_key = source.parent.name if source.parent != FREE_ROOT else ""
+        category = FREE_CATEGORY_NAMES.get(
+            category_key,
+            title_slug(category_key) if category_key else "Vector Gratis"
+        )
+        free_files.append({
+            "name": source.name,
+            "path": relative,
+            "size": source.stat().st_size,
+            "category": category,
+            "download_url": "https://raw.githubusercontent.com/sug453193-ux/vector-siap-pakai/main/" + quote(relative, safe="/"),
+        })
+
+    free_files.sort(key=lambda item: (item["category"].casefold(), item["name"].casefold(), item["path"].casefold()))
+    from datetime import date
+    free_manifest = {"updated": date.today().isoformat(), "files": free_files}
+    free_target = FREE_ROOT / "files.json"
+    free_target.write_text(json.dumps(free_manifest, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"Generated {free_target}: {len(free_files)} files")
