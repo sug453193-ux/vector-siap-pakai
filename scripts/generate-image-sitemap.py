@@ -61,6 +61,15 @@ def main():
         if loc is not None and loc.text:
             pages[loc.text] = url_node
 
+    # Free-download images belong to the free collection page, not the homepage.
+    # Older sitemap entries placed them under the homepage, so remove those stale associations.
+    home_node = pages.get(absolute(""))
+    if home_node is not None:
+        for image in list(home_node.findall(image_tag("image"))):
+            image_loc = image.find(image_tag("loc"))
+            if image_loc is not None and image_loc.text and "/gratis/" in image_loc.text:
+                home_node.remove(image)
+
     added_category = 0
     added_product = 0
     added_free = 0
