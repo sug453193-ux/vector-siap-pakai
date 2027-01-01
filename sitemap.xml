@@ -1280,6 +1280,10 @@
       <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20circle%20D.preview.webp</image:loc>
       <image:title>ayat circle D | kaligrafi-arab — VSP</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/AL%20Fatihah%20cirrle.preview.webp</image:loc>
+      <image:title>AL Fatihah cirrle | kaligrafi-arab — VSP</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sug453193-ux.github.io/vector-siap-pakai/ornamen-islami-swirl-daun-vector/</loc>
@@ -2944,6 +2948,13 @@
     <image:image>
       <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20circle%20D.webp</image:loc>
       <image:title>ayat circle D — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/AL Fatihah cirrle/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/AL%20Fatihah%20cirrle.webp</image:loc>
+      <image:title>AL Fatihah cirrle — Vector Siap Pakai</image:title>
     </image:image>
   </url>
 </urlset>
