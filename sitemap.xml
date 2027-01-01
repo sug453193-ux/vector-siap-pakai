@@ -1196,6 +1196,30 @@
       <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/Al-%E2%80%98Imran%203%2C%2097.preview.webp</image:loc>
       <image:title>Al ‘Imran 3, 97 | kaligrafi-arab — VSP</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat-kaligrafi-arab-khat-3.preview.webp</image:loc>
+      <image:title>ayat kaligrafi arab khat 3 | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/bismillah-kaligrafi-arab-desain.preview.webp</image:loc>
+      <image:title>bismillah kaligrafi arab desain | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/hadist-nabi-kaligrafi-arab-1.preview.webp</image:loc>
+      <image:title>hadist nabi kaligrafi arab 1 | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/hadist-nabi-kaligrafi-arab-2.preview.webp</image:loc>
+      <image:title>hadist nabi kaligrafi arab 2 | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/hadist-nabi-kaligrafi-arab-3.preview.webp</image:loc>
+      <image:title>hadist nabi kaligrafi arab 3 | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/tahlil-klaigrafi-arab-arabic.preview.webp</image:loc>
+      <image:title>tahlil klaigrafi arab arabic | kaligrafi-arab — VSP</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sug453193-ux.github.io/vector-siap-pakai/ornamen-islami-swirl-daun-vector/</loc>
@@ -2713,6 +2737,48 @@
     <image:image>
       <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/Vector_Cutting_Stiker_dan_Sandblast_Siap_Pakai/sticker%20combine%20mihrab%200001.webp</image:loc>
       <image:title>sticker combine mihrab 0001 — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/ayat-kaligrafi-arab-khat-3/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat-kaligrafi-arab-khat-3.webp</image:loc>
+      <image:title>ayat kaligrafi arab khat 3 — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/bismillah-kaligrafi-arab-desain/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/bismillah-kaligrafi-arab-desain.webp</image:loc>
+      <image:title>bismillah kaligrafi arab desain — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/hadist-nabi-kaligrafi-arab-1/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/hadist-nabi-kaligrafi-arab-1.webp</image:loc>
+      <image:title>hadist nabi kaligrafi arab 1 — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/hadist-nabi-kaligrafi-arab-2/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/hadist-nabi-kaligrafi-arab-2.webp</image:loc>
+      <image:title>hadist nabi kaligrafi arab 2 — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/hadist-nabi-kaligrafi-arab-3/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/hadist-nabi-kaligrafi-arab-3.webp</image:loc>
+      <image:title>hadist nabi kaligrafi arab 3 — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/tahlil-klaigrafi-arab-arabic/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/tahlil-klaigrafi-arab-arabic.webp</image:loc>
+      <image:title>tahlil klaigrafi arab arabic — Vector Siap Pakai</image:title>
     </image:image>
   </url>
 </urlset>
