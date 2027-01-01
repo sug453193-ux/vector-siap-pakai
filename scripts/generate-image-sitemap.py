@@ -5,6 +5,7 @@ The script runs at build time in GitHub Actions. It does not add runtime API
 requests to the public website and never renames or modifies image assets.
 """
 from pathlib import Path
+from urllib.parse import unquote
 import json
 import xml.etree.ElementTree as ET
 
@@ -35,6 +36,13 @@ def image_tag(name):
 
 def absolute(path):
     return BASE + str(path).lstrip("/")
+
+def asset_exists(image_path):
+    # Catalog URLs are percent-encoded for browsers; decode them before
+    # checking the corresponding on-disk filename (which may contain spaces,
+    # commas, or Unicode characters).
+    local_path = unquote(str(image_path)).lstrip("/")
+    return (ROOT / local_path).is_file()
 
 def add_image(url_node, image_url, title):
     existing = {
@@ -90,7 +98,7 @@ def main():
             preview = product.get("previewUrl") or product.get("largePreviewUrl") or product.get("url")
             if not preview:
                 continue
-            if not (ROOT / preview).is_file():
+            if not asset_exists(preview):
                 missing_files.append(preview)
                 continue
             title = f"{product.get('label') or product.get('name', 'Desain vector')} | {category_id.replace('_', ' ')} — VSP"
@@ -113,7 +121,7 @@ def main():
         image_path = product.get("largePreviewUrl") or product.get("previewUrl") or product.get("url")
         if not image_path:
             continue
-        if not (ROOT / image_path).is_file():
+        if not asset_exists(image_path):
             missing_files.append(image_path)
             continue
         title = f"{product.get('label') or Path(name).stem.replace('-', ' ')} — Vector Siap Pakai"
@@ -133,7 +141,7 @@ def main():
         path = item.get("path", "")
         if not path.lower().endswith(".preview.webp"):
             continue
-        if not (ROOT / path).is_file():
+        if not asset_exists(path):
             missing_files.append(path)
             continue
         title = f"{Path(path).name.replace('.preview.webp', '').replace('-', ' ')} — {item.get('category', 'Vector gratis')} | VSP"
