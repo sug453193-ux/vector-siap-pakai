@@ -1220,6 +1220,34 @@
       <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/tahlil-klaigrafi-arab-arabic.preview.webp</image:loc>
       <image:title>tahlil klaigrafi arab arabic | kaligrafi-arab — VSP</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20circle%20A.preview.webp</image:loc>
+      <image:title>ayat circle A | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20circle%20E.preview.webp</image:loc>
+      <image:title>ayat circle E | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20circle%20F.preview.webp</image:loc>
+      <image:title>ayat circle F | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20circle%20G.preview.webp</image:loc>
+      <image:title>ayat circle G | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20kursi%20gold.preview.webp</image:loc>
+      <image:title>ayat kursi gold | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat-kaligrafi-arab-khat%20-1.preview.webp</image:loc>
+      <image:title>ayat kaligrafi arab khat 1 | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat-kaligrafi-arab-khat-2.preview.webp</image:loc>
+      <image:title>ayat kaligrafi arab khat 2 | kaligrafi-arab — VSP</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sug453193-ux.github.io/vector-siap-pakai/ornamen-islami-swirl-daun-vector/</loc>
@@ -2779,6 +2807,55 @@
     <image:image>
       <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/tahlil-klaigrafi-arab-arabic.webp</image:loc>
       <image:title>tahlil klaigrafi arab arabic — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/ayat circle A/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20circle%20A.webp</image:loc>
+      <image:title>ayat circle A — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/ayat circle E/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20circle%20E.webp</image:loc>
+      <image:title>ayat circle E — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/ayat circle F/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20circle%20F.webp</image:loc>
+      <image:title>ayat circle F — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/ayat circle G/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20circle%20G.webp</image:loc>
+      <image:title>ayat circle G — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/ayat kursi gold/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat%20kursi%20gold.webp</image:loc>
+      <image:title>ayat kursi gold — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/ayat-kaligrafi-arab-khat -1/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat-kaligrafi-arab-khat%20-1.webp</image:loc>
+      <image:title>ayat kaligrafi arab khat 1 — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/ayat-kaligrafi-arab-khat-2/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/ayat-kaligrafi-arab-khat-2.webp</image:loc>
+      <image:title>ayat kaligrafi arab khat 2 — Vector Siap Pakai</image:title>
     </image:image>
   </url>
 </urlset>
