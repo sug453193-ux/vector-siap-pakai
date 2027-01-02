@@ -1284,6 +1284,14 @@
       <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/AL%20Fatihah%20cirrle.preview.webp</image:loc>
       <image:title>AL Fatihah cirrle | kaligrafi-arab — VSP</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/hadist-nabi-kaligrafi-arab-4.preview.webp</image:loc>
+      <image:title>hadist nabi kaligrafi arab 4 | kaligrafi-arab — VSP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/hadist-nabi-kaligrafi-arab-5.preview.webp</image:loc>
+      <image:title>hadist nabi kaligrafi arab 5 | kaligrafi-arab — VSP</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sug453193-ux.github.io/vector-siap-pakai/ornamen-islami-swirl-daun-vector/</loc>
@@ -2955,6 +2963,20 @@
     <image:image>
       <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/AL%20Fatihah%20cirrle.webp</image:loc>
       <image:title>AL Fatihah cirrle — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/hadist-nabi-kaligrafi-arab-4/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/hadist-nabi-kaligrafi-arab-4.webp</image:loc>
+      <image:title>hadist nabi kaligrafi arab 4 — Vector Siap Pakai</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sug453193-ux.github.io/vector-siap-pakai/produk/hadist-nabi-kaligrafi-arab-5/</loc>
+    <image:image>
+      <image:loc>https://sug453193-ux.github.io/vector-siap-pakai/assets/images/kaligrafi-arab/hadist-nabi-kaligrafi-arab-5.webp</image:loc>
+      <image:title>hadist nabi kaligrafi arab 5 — Vector Siap Pakai</image:title>
     </image:image>
   </url>
 </urlset>
